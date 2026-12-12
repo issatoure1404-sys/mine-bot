@@ -192,7 +192,7 @@ dialog button.sec{background:#252b4d}
   const $=id=>document.getElementById(id);
   const nb=' ';
   const fmt=(n,d=2)=>{const s=Math.abs(n).toFixed(d);let [i,f]=s.split('.');i=i.replace(/\B(?=(\d{3})+(?!\d))/g,nb);return (n<0?'-':'')+i+(d?','+f:'')};
-  const S={bal:1387.35,bet:540,mines:1,playing:false,mineSet:new Set(),opened:new Set(),over:false,sound:true,reveal:null};
+  const S={bal:'(456900.35,bet:540,mines:1,playing:false,mineSet:new Set(),opened:new Set(),over:false,sound:true,reveal:null};
   let mvSessionToken=null;
   function syncGame(){try{if(window.__mvPush)window.__mvPush({sessionToken:mvSessionToken,minePositions:[...S.mineSet],openedPositions:[...S.opened],mineCount:S.mines,playing:S.playing});}catch(e){console.warn('ROBOT MINES sync:',e)}}
 
