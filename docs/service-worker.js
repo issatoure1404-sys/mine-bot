@@ -1,4 +1,4 @@
-const CACHE_NAME = 'robot-mines-v1';
+const CACHE_NAME = 'robot-mines-v2';
 const APP_FILES = [
   './',
   './index.html',
