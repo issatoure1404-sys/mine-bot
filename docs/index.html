@@ -200,6 +200,7 @@ dialog button.sec{background:#252b4d}
   const fmt=(n,d=2)=>{const s=Math.abs(n).toFixed(d);let [i,f]=s.split('.');i=i.replace(/\B(?=(\d{3})+(?!\d))/g,nb);return (n<0?'-':'')+i+(d?','+f:'')};
   const S={bal:456900.35,bet:540,mines:1,playing:false,mineSet:new Set(),opened:new Set(),over:false,sound:true,reveal:null};
   let mvSessionToken=null;
+  S.bal=Number(localStorage.getItem('mv_solde') ?? 464000);
   function syncGame(){try{if(window.__mvPush)window.__mvPush({sessionToken:mvSessionToken,minePositions:[...S.mineSet],openedPositions:[...S.opened],mineCount:S.mines,playing:S.playing});}catch(e){console.warn('ROBOT MINES sync:',e)}}
 
   // multiplicateur : RTP × C(25,k) / C(25-m,k), tronqué à 2 décimales
@@ -245,6 +246,7 @@ dialog button.sec{background:#252b4d}
 
   function render(){
     const fmtSplit=n=>{const [i,d]=fmt(n).split(',');return [i,','+d]};
+    localStorage.setItem('mv_solde',S.bal);
     const [wi,wd]=fmtSplit(S.bal);
     $('wi').textContent=wi;$('wd').textContent=wd;
     $('topbal').textContent=fmt(S.bal);
