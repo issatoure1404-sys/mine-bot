@@ -1,0 +1,13 @@
+{
+  "name": "mines-virtual-complet",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "mines-virtual-bot"
+  ],
+  "scripts": {
+    "start": "npm run start --workspace mines-virtual-telegram-bot",
+    "dev": "npm run dev --workspace mines-virtual-telegram-bot",
+    "typecheck": "npm run typecheck --workspace mines-virtual-telegram-bot"
+  }
+}
