@@ -247,7 +247,7 @@ dialog button.sec{background:#252b4d}
     const fmtSplit=n=>{const [i,d]=fmt(n).split(',');return [i,','+d]};
     const [wi,wd]=fmtSplit(S.bal);
     $('wi').textContent=wi;$('wd').textContent=wd;
-    $('topbal').textContent=Math.floor(S.bal);
+    $('topbal').textContent=fmt(S.bal);
     const k=S.opened.size, pl=S.playing;
     // carte gain
     if(pl){
